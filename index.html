@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SXC STORE | NO I'M RYY</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, 'Inter', sans-serif;
+            background: linear-gradient(145deg, #3a0a0a 0%, #4f0c0c 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* SPLASH SCREEN (awalan masuk) - TEMA MERAH */
+        .splash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #6c0a0a, #2e0202);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1s ease, visibility 1s ease;
+            backdrop-filter: blur(2px);
+        }
+
+        .splash-content {
+            text-align: center;
+            animation: fadeScale 1.2s ease-out;
+        }
+
+        .splash-content h1 {
+            font-size: 4.5rem;
+            letter-spacing: 8px;
+            color: #ff7b7b;
+            text-shadow: 0 0 20px #e51e1e, 0 0 35px #8b0000;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .splash-content p {
+            color: #ffb3b3;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        @keyframes fadeScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* MAIN CONTENT (awalnya disembunyikan) - TEMA MERAH */
+        .main-content {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(55, 10, 10, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            border: 1px solid rgba(220, 38, 38, 0.5);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(220, 38, 38, 0.3);
+            overflow: hidden;
+            padding: 24px 28px 40px;
+            transition: all 0.3s;
+        }
+
+        /* header tengah: logo + nama di atas tengah */
+        .brand-header {
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .logo-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        /* Logo sederhana tema merah */
+        .simple-logo {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 0 15px #ef4444;
+        }
+
+        .site-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffc0c0, #ef4444);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .role-badge {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #f0a0a0;
+            margin-top: 5px;
+            font-weight: 500;
+            border-top: 1px dashed #991b1b;
+            display: inline-block;
+            padding-top: 6px;
+            width: auto;
+        }
+
+        /* MUSIC PLAYER - tema merah */
+        .music-player {
+            display: flex;
+            justify-content: center;
+            margin: 15px 0 10px;
+        }
+        .btn-music {
+            background: linear-gradient(135deg, #7f1a1a, #4a0b0b);
+            border: 1px solid #dc2626;
+            color: white;
+            padding: 10px 28px;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .btn-music:hover {
+            transform: scale(1.02);
+            background: linear-gradient(135deg, #9b2c2c, #6b1010);
+            border-color: #ef4444;
+        }
+
+        /* price list container - tema merah */
+        .price-container {
+            background: rgba(70, 15, 15, 0.7);
+            border-radius: 32px;
+            padding: 18px 20px;
+            margin: 20px 0;
+            border: 1px solid #991b1b;
+            box-shadow: inset 0 0 8px #3a0505, 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .price-header {
+            text-align: center;
+            font-size: 1.7rem;
+            font-weight: bold;
+            background: linear-gradient(120deg, #ffb347, #ff6b35);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .role-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .role-item {
+            background: rgba(90, 25, 25, 0.7);
+            border-radius: 40px;
+            padding: 8px 18px;
+            border-left: 5px solid #dc2626;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #ffe0e0;
+            transition: 0.2s;
+        }
+
+        .benefit-text {
+            margin-top: 18px;
+            text-align: center;
+            background: #5a1515;
+            padding: 12px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            color: #ffc9c9;
+            font-weight: 500;
+        }
+
+        /* tombol link grup - tema merah */
+        .link-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0 15px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(95deg, #7a1a1a, #4a0f0f);
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            border: 1px solid #dc2626;
+            transition: all 0.2s;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.3);
+            font-size: 1rem;
+        }
+
+        .btn-wa {
+            background: linear-gradient(95deg, #075e54, #128c7e);
+            border-color: #25d366;
+        }
+
+        .btn-tele {
+            background: linear-gradient(95deg, #7a1a1a, #4a0f0f);
+            border-color: #dc2626;
+        }
+
+        .btn-tele:hover {
+            background: linear-gradient(95deg, #9b2c2c, #6b1010);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.05);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #b86f6f;
+            margin-top: 20px;
+        }
+
+        /* responsive */
+        @media (max-width: 550px) {
+            .main-content {
+                padding: 18px 16px 30px;
+            }
+            .site-title {
+                font-size: 1.6rem;
+            }
+            .price-header {
+                font-size: 1.3rem;
+            }
+            .role-item {
+                font-size: 0.8rem;
+            }
+            .btn {
+                padding: 8px 18px;
+                font-size: 0.85rem;
+            }
+            .simple-logo {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- SPLASH AWALAN "SXC STORE" TEMA MERAH -->
+<div class="splash" id="splashScreen">
+    <div class="splash-content">
+        <h1>SXC STORE</h1>
+        <p>✦ premium digital store ✦</p>
+    </div>
+</div>
+
+<!-- KONTEN UTAMA -->
+<div class="main-content" id="mainContent" style="display: none;">
+    <!-- nama web di atas tengah "NO I'M RYY" + logo -->
+    <div class="brand-header">
+        <div class="logo-area">
+            <div class="simple-logo">SX</div>
+            <div class="site-title">NO I'M RYY</div>
+        </div>
+        <div class="role-badge">ROLE SXC APPS</div>
+    </div>
+
+    <!-- PEMUTAR LAGU -->
+    <div class="music-player">
+        <button id="playPauseBtn" class="btn-music">🎵 PLAY LAGU 🎵</button>
+    </div>
+
+    <!-- daftar role & harga -->
+    <div class="price-container">
+        <div class="price-header">⿻─ 𝐑𝐎𝐋𝐄 𝐏𝐑𝐈𝐂𝐄💸 ─⿻</div>
+        <div class="role-list">
+            <div class="role-item">] 𝙈𝙀𝙈𝘽𝙀𝙍<br>╰➤ 𝘙𝘱 20.000 = 1 𝘉𝘶𝘭𝘢𝘯<br>╰➤ 𝘙𝘱 30.000 = 𝘗𝘦𝘳𝘮𝘢𝘯𝘦𝘯𝘵</div>
+            <div class="role-item">] 𝙍𝙀𝙎𝙀𝙇𝙇𝙀𝙍<br>╰➤ 𝘙𝘱 45.000 = 𝘗𝘦𝘳𝘮𝘢𝘯𝘦𝘯𝘵</div>
+            <div class="role-item">] V𝙑𝙄𝙋<br>╰➤ 𝘙𝘱 50.000 = 𝘗𝘦𝘳𝘮𝘢𝘯𝘦𝘯𝘵</div>
+            <div class="role-item">] 𝙊𝙒𝙉𝙀𝙍<br>╰➤ 𝘙𝘱 65.000 = 𝘗𝘦𝘳𝘮𝘢𝘯𝘦𝘯𝘵</div>
+            <div class="role-item">] ELITE<br>╰➤ 𝘙𝘱 80.000 = 𝘗𝘦𝘳𝘮𝘢𝘯𝘦𝘯𝘵</div>
+            <div class="role-item">] TANGAN KANAN/TK<br>╰➤ 𝘙𝘱 100.000 = 𝘗𝘦𝘳𝘮𝘢𝘯𝘦𝘯𝘵</div>
+            <div class="role-item">] VANGUARD<br>╰➤ 𝘙𝘱 120.000 = 𝘗𝘦𝘳𝘮𝘢𝘯𝘦𝘯𝘵</div>
+            <div class="role-item">] FOUNDER DEV<br>╰➤ 𝘙𝘱 150.000 = 𝘗𝘦𝘳𝘮𝘢𝘯𝘦𝘯𝘵</div>
+        </div>
+        <div class="benefit-text">✨ Binefit tersedia di grup masing-masing ✨</div>
+    </div>
+
+    <!-- TOMBOL JOIN CHANNEL WHATSAPP & ORDER TELEGRAM -->
+    <div class="link-buttons">
+        <a href="https://whatsapp.com/channel/0029VbCYCY7Dp2QINTdfOB2Z" target="_blank" class="btn btn-wa">
+            💬 JOIN CHANEL WHATSAPP
+        </a>
+        <a href="https://t.me/noimryy" target="_blank" class="btn btn-tele">
+            📱 ORDER TELEGRAM ( @noimryy )
+        </a>
+    </div>
+    <div class="footer-note">
+        SXC STORE • Premium Digital Hub
+    </div>
+</div>
+
+<!-- AUDIO (tempat Anda bisa ganti dengan lagu sendiri) -->
+<audio id="bgMusic" loop preload="auto">
+    <!-- Ganti URL di bawah ini dengan file lagu mp3 favorit Anda -->
+    <source src="https://i.top4top.io/m_376297rwm0.mp3" type="audio/mpeg">
+    <!-- Fallback jika URL di atas tidak bisa diakses -->
+    <source src="https://i.top4top.io/m_376297rwm0.mp3" type="audio/mpeg">
+    Browser Anda tidak mendukung audio.
+</audio>
+
+<script>
+    // SPLASH SCREEN: tampilkan "SXC STORE" selama 1.8 detik lalu muncul konten utama
+    const splash = document.getElementById('splashScreen');
+    const main = document.getElementById('mainContent');
+    const audio = document.getElementById('bgMusic');
+    const playBtn = document.getElementById('playPauseBtn');
+    let isPlaying = false;
+
+    // Hilangkan splash setelah 1.8 detik
+    setTimeout(() => {
+        splash.style.opacity = '0';
+        splash.style.visibility = 'hidden';
+        main.style.display = 'block';
+        main.style.animation = 'fadeScale 0.6s ease-out';
+        
+        // Coba putar lagu otomatis (mungkin diblokir browser)
+        audio.play().then(() => {
+            isPlaying = true;
+            playBtn.innerHTML = '⏸️ PAUSE LAGU ⏸️';
+        }).catch((err) => {
+            console.log("Autoplay dicegah browser, klik tombol play:", err);
+            isPlaying = false;
+            playBtn.innerHTML = '🎵 PLAY LAGU 🎵';
+        });
+    }, 1800);
+
+    // Tombol play/pause manual
+    playBtn.addEventListener('click', () => {
+        if (isPlaying) {
+            audio.pause();
+            isPlaying = false;
+            playBtn.innerHTML = '🎵 PLAY LAGU 🎵';
+        } else {
+            audio.play().then(() => {
+                isPlaying = true;
+                playBtn.innerHTML = '⏸️ PAUSE LAGU ⏸️';
+            }).catch((err) => {
+                alert("Gagal memutar lagu, coba klik lagi.");
+                console.error(err);
+            });
+        }
+    });
+</script>
+</body>
+</html>
